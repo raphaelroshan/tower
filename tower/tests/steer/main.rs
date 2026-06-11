@@ -42,6 +42,13 @@ async fn pick_correctly() {
     assert_eq!(r, 57);
 }
 
+#[test]
+#[should_panic(expected = "Steer requires at least one service")]
+fn empty_services_panics() {
+    let _t = support::trace_init();
+    let _st = Steer::<MyService, _, String>::new(Vec::new(), |_: &String, _: &[MyService]| 0);
+}
+
 #[tokio::test(flavor = "current_thread")]
 async fn pending_all_ready() {
     let _t = support::trace_init();
